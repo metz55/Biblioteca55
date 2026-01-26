@@ -27,9 +27,9 @@
         overflow-y: auto;
     }
 
-    #suggestionsContainerLibros .suggestion-item:hover {
-        background-color: #f0f0f0;
-    }
+        #suggestionsContainerLibros .suggestion-item:hover {
+            background-color: #f0f0f0;
+        }
 </style>
 <div class="row">
     <div class="col-md-12 grid-margin stretch-card">
@@ -127,7 +127,7 @@
                             <i class="bi bi-reply-fill"></i> Regresar
                         </a>
                     </div>
-                </form>
+                </form>-
             </div>
         </div>
     </div>
@@ -329,51 +329,51 @@
         // Mostrar alertas de éxito o error usando SweetAlert
          @if (TempData["Alerta"] != null)
         {
-                <text>
-                    Swal.fire({
-                    icon: 'success',
-                    title: 'Éxito',
-                    text: '@TempData["Alerta"]',
-                    confirmButtonColor: '#003366'
-                    }).then((result) => {
-                    if (result.isConfirmed) {
-                    window.location.href = '@Url.Action("Index", "Loans")';
-                    }
-                    });
-                </text>
+                    <text>
+                        Swal.fire({
+                        icon: 'success',
+                        title: 'Éxito',
+                        text: '@TempData["Alerta"]',
+                        confirmButtonColor: '#003366'
+                        }).then((result) => {
+                        if (result.isConfirmed) {
+                        window.location.href = '@Url.Action("Index", "Loans")';
+                        }
+                        });
+                    </text>
         }
         @if (!string.IsNullOrEmpty(ViewBag.Alerta))
         {
-                <text>
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: '@ViewBag.Alerta',
-                        confirmButtonColor: '#d33'
-                    });
-                </text>
+                    <text>
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: '@ViewBag.Alerta',
+                            confirmButtonColor: '#d33'
+                        });
+                    </text>
         }
         @if (!string.IsNullOrEmpty(ViewBag.Alerta2))
         {
-                <text>
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: '@ViewBag.Alerta2',
-                        confirmButtonColor: '#d33'
-                    });
-                </text>
+                    <text>
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: '@ViewBag.Alerta2',
+                            confirmButtonColor: '#d33'
+                        });
+                    </text>
         }
         @if (!string.IsNullOrEmpty(ViewBag.AlertaPrestamoEx))
         {
-                <text>
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: '@ViewBag.AlertaPrestamoEx',
-                        confirmButtonColor: '#d33'
-                    });
-                </text>
+                    <text>
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: '@ViewBag.AlertaPrestamoEx',
+                            confirmButtonColor: '#d33'
+                        });
+                    </text>
         }
     });
 </script>
@@ -521,4 +521,3 @@
         document.getElementById("suggestionsContainerLibros").style.display = "none";
     }
 </script>
-

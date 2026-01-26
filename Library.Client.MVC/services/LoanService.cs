@@ -9,13 +9,15 @@ using Library.DataAccess.Domain;
 public class LoanService
 {
     private readonly BLLoans _loansBL;
+    private readonly BLTeacher _teacherBL;
     private readonly BLLoanDates _loansDatesBL;
     private readonly BLCategories _categoriesBL;
     private readonly EmailService _emailService;
 
-    public LoanService(BLLoans loansBL, BLLoanDates loansDatesBL, BLCategories bLCategories, EmailService emailService)
+    public LoanService(BLLoans loansBL, BLTeacher teacherBL, BLLoanDates loansDatesBL, BLCategories bLCategories, EmailService emailService)
     {
         _loansBL = loansBL;
+        _teacherBL = teacherBL;
         _loansDatesBL = loansDatesBL;
         _categoriesBL = bLCategories;
         _emailService = emailService;
@@ -334,7 +336,10 @@ public class LoanService
         }
     }
 
-
+    internal async Task SendEmailLoanCreated(DataAccess.Domain.LoansTeacher pTeacher, LoanDates pLoanDates)
+    {
+        throw new NotImplementedException();
+    }
 }
 
 

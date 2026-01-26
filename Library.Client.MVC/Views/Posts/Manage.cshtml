@@ -1,4 +1,5 @@
 @using Library.DataAccess.Domain
+@using Markdig
 @model IEnumerable<Library.DataAccess.Domain.Posts>
 
 @{
@@ -122,14 +123,11 @@
 
     /* Responsive tweaks */
     @@media (max-width: 767px) {
-        .card-footer
-
-    {
-        flex-direction: column;
-        gap: 0.5rem;
-        text-align: center;
-    }
-
+        .card-footer {
+            flex-direction: column;
+            gap: 0.5rem;
+            text-align: center;
+        }
     }
 </style>
 
@@ -183,11 +181,12 @@
                 <div class="row g-4">
                     @foreach (var item in Model)
                     {
+                        var htmlContent = Markdown.ToHtml(item.CONTENT ?? "");
                         <div class="col-lg-4 col-md-6">
                             <div class="card h-100">
                                 <div class="card-body">
                                     <h5 class="card-title text-truncate">@item.TITLE</h5>
-                                    <p class="card-text">@Html.Raw(item.CONTENT)</p>
+                                    <p class="card-text">@Html.Raw(htmlContent)</p>
                                 </div>
                                 <div class="card-footer d-flex flex-column gap-2">
                                     <small class="text-muted">Publicado: @item.CREATED_AT.ToString("dd/MM/yyyy")</small>
@@ -228,13 +227,13 @@
         </div>
     </div>
 </div>
-@section Scripts {
 
+@section Scripts {
     <script>
         function confirmDelete(postId, postTitle) {
             Swal.fire({
                 title: '¿Estás seguro?',
-                text: `¡No podrás revertir la eliminación de "${postTitle}"!`,
+                text: ¡No podrás revertir la eliminación de "${postTitle}"!,
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#EF4444',
@@ -243,26 +242,25 @@
                 cancelButtonText: 'Cancelar'
             }).then((result) => {
                 if (result.isConfirmed) {
-                    document.getElementById(`deleteForm_${postId}`).submit();
+                    document.getElementById(deleteForm_${postId}).submit();
                 }
             });
         }
     </script>
 
-
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             @if (TempData["success"] != null && (bool)TempData["success"])
             {
-                    <text>
-                        Swal.fire({
-                            icon: 'success',
-                            title: '¡Éxito!',
-                            text: '@TempData["messageSuccess"]',
-                            confirmButtonText: 'Aceptar',
-                            confirmButtonColor: '#28a745'
-                        });
-                    </text>
+                            <text>
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: '¡Éxito!',
+                                    text: '@TempData["messageSuccess"]',
+                                    confirmButtonText: 'Aceptar',
+                                    confirmButtonColor: '#28a745'
+                                });
+                            </text>
             }
         });
     </script>
@@ -271,15 +269,15 @@
         $(document).ready(function() {
             @if (TempData["EditSuccess"] != null && (bool)TempData["EditSuccess"])
             {
-                <text>
-                    Swal.fire({
-                        icon: 'success',
-                        title: '¡Éxito!',
-                        text: 'La publicacion ha sido editada correctamente.',
-                        confirmButtonColor: '#3085d6',
-                        confirmButtonText: 'Aceptar'
-                    });
-                </text>
+                        <text>
+                            Swal.fire({
+                                icon: 'success',
+                                title: '¡Éxito!',
+                                text: 'La publicacion ha sido editada correctamente.',
+                                confirmButtonColor: '#3085d6',
+                                confirmButtonText: 'Aceptar'
+                            });
+                        </text>
             }
         });
     </script>

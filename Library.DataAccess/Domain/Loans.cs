@@ -40,7 +40,7 @@ namespace Library.DataAccess.Domain
 
         [Required(ErrorMessage = "El número del ejemplar es Obligatorio")]
         public int COPY { get; set; }
-        
+
         public decimal FEE { get; set; }
 
         [Required(ErrorMessage = "El contacto es Obligatorio")]
@@ -52,7 +52,6 @@ namespace Library.DataAccess.Domain
         public DateTime REGISTRATION_DATE { get; set; }
 
         [Display(Name = "ESTADO")]
-        [Required(ErrorMessage = "El estatus es Obligatorio")]
         public bool STATUS { get; set; }
 
         [NotMapped]

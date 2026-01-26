@@ -101,7 +101,13 @@
                     <div class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fas fa-cogs mr-2"></i>Servicios</a>
                         <div class="dropdown-menu m-0">
-                            <a asp-controller="Home" asp-action="Contacto" class="dropdown-item"><i class="fas fa-envelope mr-2"></i>Contacto</a>
+                             <a asp-controller="Home" asp-action="Contacto" class="dropdown-item"><i class="fas fa-envelope mr-2"></i>Contacto</a>
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                <a href="https://elibro.net/es/lc/agape/login_usuario/?next=/es/lc/agape/inicio/" target="_blank" class="dropdown-item">
+                                    <i class="fas fa-book mr-2"></i>Biblioteca Virtual
+                                </a>
+                            }
                         </div>
                     </div>
                     <a asp-controller="Posts" asp-action="Index" class="nav-item nav-link"><i class="fas fa-blog mr-2"></i>Blog</a>
