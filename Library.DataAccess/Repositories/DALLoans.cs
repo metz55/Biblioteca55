@@ -48,7 +48,6 @@ namespace Library.DataAccess.Repositories
             return result;
         }
 
-
         public static async Task<int> UpdateLoans02Async(Loans2 pLoans)
         {
             int result = 0;
@@ -63,7 +62,7 @@ namespace Library.DataAccess.Repositories
         }
 
 
-        public static async Task<int> DeleteLoanssAsync(Loans pLoans)
+        public static async Task<int> DeleteLoansAsync(Loans pLoans)
         {
             int result = 0;
             using (var dbContext = new DBContext())
@@ -95,7 +94,7 @@ namespace Library.DataAccess.Repositories
                     .Include(l => l.LoanTypes)
                     .Where(l => loanIds.Contains(l.LOAN_ID) && l.ID_RESERVATION == 1)
                     .ToListAsync();
-                
+
                 return loans;
             }
         }
@@ -106,12 +105,12 @@ namespace Library.DataAccess.Repositories
             using (var dbContext = new DBContext())
             {
                 var loans = await dbContext.Loans
-                    .Include(l => l.Books).ThenInclude(b=>b.Categories)
+                    .Include(l => l.Books).ThenInclude(b => b.Categories)
                     .Include(l => l.LoanTypes)
                     .Include(l => l.ReservationStatus)
                     .Where(l => l.ID_LENDER == pLoan.ID_LENDER && l.ID_RESERVATION == 1 || l.ID_RESERVATION == 6)
                     .ToListAsync();
-                
+
                 return loans;
             }
         }

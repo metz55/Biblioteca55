@@ -82,10 +82,30 @@
         </li>
         <li class="nav-item">
             <a class="nav-link" href="#" id="redireccionListaLoans">
-               <span class="menu-title">Préstamos</span>
+               <span class="menu-title">Préstamos de Estudiantes</span>
             </a>
         </li>
-
+        <li class="nav-item">
+            <a class="nav-link" asp-controller="LoansTeacher" asp-action="Index">
+                <span class="menu-title">Préstamos General</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" data-toggle="collapse" href="#submenu-docente" aria-expanded="false" aria-controls="submenu-">
+                <span class="menu-title">Gestión General</span>
+                <i class="menu-arrow"></i>
+            </a>
+            <div class="collapse" id="submenu-docente">
+                <ul class="nav flex-column sub-menu">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Personal" asp-action="Index">
+                            @* ⬅️ MODIFICACIÓN CLAVE: Usa Tag Helpers para el enrutamiento *@
+                            Crear Personal @* (Si quieres que te lleve al Index, pero mantienes este texto) *@
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
         <li class="nav-item">
             <a class="nav-link" data-toggle="collapse" href="#submenu-prestamo" aria-expanded="false" aria-controls="submenu-prestamo">
                 <span class="menu-title">Gestión de Préstamo</span>

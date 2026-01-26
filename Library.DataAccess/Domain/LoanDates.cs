@@ -17,6 +17,11 @@ namespace Library.DataAccess.Domain
         [ForeignKey("Loans")]
         public long ID_LOAN{ get; set; }
         public Loans Loans { get; set; }
+        // FK REAL A LoansTeacher
+        [Column("LOANSTEACHER_ID")]
+        [ForeignKey(nameof(LoansTeacher))]
+        public long? LOANSTEACHER_ID { get; set; }
+        public LoansTeacher? LoansTeacher { get; set; }
 
         [Required(ErrorMessage = "La fecha de solicitud es Obligatoria")]
         public DateTime START_DATE { get; set; }
@@ -27,8 +32,6 @@ namespace Library.DataAccess.Domain
         [Required(ErrorMessage = "El Estatus del prestamo es Obligatorio")]
         public byte STATUS { get; set; }
 
-        [NotMapped]
-        public int Top_Aux { get; set; }
 
     }
 
@@ -41,8 +44,7 @@ namespace Library.DataAccess.Domain
         public DateTime END_DATE { get; set; } 
         public byte STATUS { get; set; }
 
-        [NotMapped]
-        public int Top_Aux { get; set; }
+        
 
     }
 }

@@ -25,7 +25,7 @@ namespace Library.BusinessRules
         }
         public async Task<int> DeleteLoansAsync(Loans pLoans)
         {
-            return await DALLoans.DeleteLoanssAsync(pLoans);
+            return await DALLoans.DeleteLoansAsync(pLoans);
         }
         public async Task<Loans> GetLoansByIdAsync(Loans pLoans)
         {

@@ -9,11 +9,13 @@ using System.Security.Claims;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddHostedService<WorkerService>();
+builder.Services.AddSingleton<BLTeacher>();
 builder.Services.AddSingleton<LoanService>();
 builder.Services.AddSingleton<EmailService>();
-builder.Services.AddSingleton<BLLoans>(); 
-builder.Services.AddSingleton<BLLoanDates>();  
+builder.Services.AddSingleton<BLLoans>();
+builder.Services.AddSingleton<BLLoanDates>();
 builder.Services.AddSingleton<BLCategories>();
+builder.Services.AddSingleton<BLPersonal>();
 builder.Services.AddSingleton<TaskManager>();
 builder.Services.AddDbContext<DBContext>();
 
@@ -54,7 +56,7 @@ builder.Services.AddAuthorization(options =>
 
 builder.Services.AddControllersWithViews();
 
-var app = builder.Build();
+WebApplication app = builder.Build();
 
 // Ejecutar inmediatamente los métodos de notificación al iniciar la aplicación
 using (var scope = app.Services.CreateScope())
